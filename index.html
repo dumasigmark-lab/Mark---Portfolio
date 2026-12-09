@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Louie Dumasig | Video Editor</title>
+<meta name="claude:search" content="A dark portfolio website for a video editor who makes short video ads for businesses. Visitors see a big name and photo over a deep blue-green glow, watch eight vertical ads in phone frames (they play on mute and open with sound when tapped), then reach the contact section with LinkedIn and Gmail icons. Also a video editor showcase, reel page or creative resume site.">
+<meta name="description" content="Mark Louie Dumasig edits short video ads for businesses: hook in the first second, a clear offer, a reason to tap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident freelancer's showcase, loud headings, few words
+   IDEA an editor's dark timeline monitor glowing blue-green, the work playing on phone screens
+   PICTURE Mark's big photo in a glowing frame, then a wall of eight phones playing his ads
+   COLOUR near-black teal ground, deep blue-green glow, bright aqua ink for names and headings, white text
+   TYPE Anton for headings + Manrope for text
+   LAYOUT laptop: words left, photo right, videos 4 across, contact in two columns; phone: name, photo, videos 2 across */
+:root{color-scheme:dark;--bg:#031313;--bg2:#062222;--glow:#0d6466;--glow2:#127c7c;--aqua:#5fe0cf;--aqua2:#46c7b8;--ink:#f2fbfa;--mute:#a9c9c5;--line:#1d4544}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;margin:0}
+.band{position:relative;padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+
+/* glow: the one motion on the page */
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(10px)}
+.glow::before{width:min(1100px,130vw);aspect-ratio:1;right:-25%;top:-30%;background:radial-gradient(circle,#127c7ccc 0%,#0d646688 30%,#06393b44 55%,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+.glow::after{width:min(800px,110vw);aspect-ratio:1;left:-30%;bottom:-45%;background:radial-gradient(circle,#0d646699 0%,#06393b55 40%,transparent 68%);animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-6%,8%) scale(1.08)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:#031313d9;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.logo{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.03em;text-decoration:none;text-transform:uppercase}
+.logo span{color:var(--aqua)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+nav ul a:hover{background:#ffffff14}
+nav ul a.cta{background:var(--glow2);color:#fff}
+nav ul a.cta:hover{background:var(--glow)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.role{display:inline-flex;flex-wrap:wrap;gap:6px 12px;font-weight:800;font-size:15px;color:var(--aqua);margin:0 0 18px}
+.role i{font-style:normal;color:var(--mute)}
+h1{font-size:clamp(56px,9vw,132px);color:var(--aqua);text-shadow:0 0 40px #46c7b855}
+h1 span{display:block;color:var(--ink);text-shadow:none}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin:22px 0 28px}
+.lede b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:99px;font-weight:800;text-decoration:none;font-size:16px;border:2px solid var(--aqua2);transition:background .2s,transform .2s}
+.btn.solid{background:var(--aqua2);color:#031313}
+.btn:hover{transform:translateY(-2px);background:var(--aqua);color:#031313}
+.hint{margin:34px 0 0;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:22px;line-height:1.1;color:var(--aqua)}
+.hint small{display:block;font-size:15px;font-family:Manrope,sans-serif;font-weight:600;text-transform:none;color:var(--mute);margin-top:4px}
+.photo{position:relative;justify-self:end;width:min(100%,500px)}
+.photo::before{content:"";position:absolute;inset:-8% -10%;background:radial-gradient(closest-side,#46c7b866,#0d646633 60%,transparent);z-index:-1}
+.photo .frame{border-radius:28px;overflow:hidden;border:2px solid #46c7b880;box-shadow:0 0 0 8px #0d646633,0 30px 80px #000a;aspect-ratio:3/4}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo .tag{position:absolute;left:-18px;bottom:28px;background:var(--bg);border:2px solid var(--aqua2);border-radius:14px;padding:10px 16px;font-weight:800;font-size:15px;line-height:1.3;box-shadow:0 10px 30px #0008}
+.photo .tag b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--aqua);text-transform:uppercase}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.strip div{display:inline-flex;gap:40px;padding:16px 0;font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.03em;animation:slide 40s linear infinite}
+.strip span:nth-child(even){color:var(--aqua)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* videos */
+.vids{background:linear-gradient(180deg,var(--bg),#041a1a 40%,var(--bg))}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+h2{font-size:clamp(56px,8vw,112px);color:var(--aqua)}
+.head p{margin:0;color:var(--mute);font-size:17px;max-width:36em}
+.head p b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.clip{margin:0}
+.phone{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:26px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 0 6px #0b1d1d,0 0 0 8px #46c7b855,0 18px 50px #000b;transition:transform .25s,box-shadow .25s}
+.phone::before{content:"";position:absolute;top:10px;left:50%;translate:-50% 0;width:28%;height:6px;border-radius:9px;background:#000c;z-index:2}
+.phone video{width:100%;height:100%;object-fit:cover}
+.phone:hover,.phone:focus-visible{transform:translateY(-6px);box-shadow:0 0 0 6px #0b1d1d,0 0 0 8px var(--aqua),0 24px 60px #46c7b833}
+.phone:focus-visible{outline:3px solid var(--aqua);outline-offset:8px}
+.play{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#031313cc;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px 6px 9px;font:800 13px Manrope,sans-serif;color:#fff}
+.play svg{width:14px;height:14px;fill:var(--aqua)}
+.clip figcaption{margin-top:16px}
+.clip small{display:block;color:var(--aqua);font-weight:800;font-size:14px}
+.clip span{display:block;font-weight:600;font-size:16px}
+
+/* contact */
+.contact{overflow:hidden}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.cgrid h2{font-size:clamp(44px,5.5vw,72px);margin-bottom:24px}
+.icons{display:flex;gap:14px;margin-bottom:22px}
+.icons a{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#0a66c2;transition:transform .2s,box-shadow .2s}
+.icons a:hover,.icons a:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--aqua)}
+.icons svg{width:30px;height:30px;fill:#fff}
+.mail{display:inline-flex;align-items:center;gap:12px;font-size:clamp(17px,2vw,20px);font-weight:800;text-decoration:none;padding:12px 18px;border-radius:14px;background:#ffffff0d;border:1px solid var(--line);overflow-wrap:anywhere}
+.mail:hover{border-color:var(--aqua2);background:#46c7b81a}
+.mail svg{flex:none;width:30px;height:auto}
+.pitch .big{font-size:clamp(44px,6.4vw,96px);color:var(--ink)}
+.pitch .big span{color:var(--aqua);text-shadow:0 0 40px #46c7b855}
+.pitch p{color:var(--mute);font-size:18px;margin:22px 0 0;max-width:30em}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px}
+
+/* video player */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%}
+dialog::backdrop{background:#000d;backdrop-filter:blur(4px)}
+dialog video{width:100%;max-height:82vh;border-radius:20px;background:#000;border:2px solid var(--aqua2)}
+dialog p{color:var(--ink);text-align:center;font-weight:800;margin:12px 0 0}
+.x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--aqua2);background:var(--bg);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .photo{justify-self:center;width:min(100%,420px)}
+  .photo::before{inset:-8% 0}
+  .play span{display:none}
+  .play{padding:6px}
+  .head,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .pitch{order:-1}
+}
+@media(max-width:600px){
+  nav ul a{padding:8px 10px;font-size:14px}
+  nav ul li.hide{display:none}
+  .logo{font-size:19px}
+  .photo .tag{left:8px;bottom:16px}
+  .grid{gap:22px 10px}
+  .phone{border-radius:12px;box-shadow:0 0 0 3px #0b1d1d,0 0 0 4px #46c7b855,0 10px 24px #000b}
+  .phone::before{top:5px;height:4px}
+  .phone:hover,.phone:focus-visible{transform:none}
+  .play span{display:none}
+  .play{left:5px;bottom:5px;padding:4px}
+  .play svg{width:11px;height:11px}
+  .clip figcaption{margin-top:10px}
+  .clip small{font-size:13px;line-height:1.25}
+  .clip span{font-size:13px;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .glow::before,.glow::after,.strip div{animation:none}
+  .btn,.phone,.icons a{transition:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">Mark Louie Dumasig<span>.</span></a>
+  <ul>
+    <li class="hide"><a href="#videos">Videos</a></li>
+    <li><a class="cta" href="#contact">Contact me</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <header class="band">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero">
+      <div>
+        <p class="role">Video Editor <i>|</i> Ad Creatives <i>|</i> Short-form ads</p>
+        <h1>Mark Louie <span>Dumasig</span></h1>
+        <p class="lede">I edit short video ads for businesses: car dealers, pharmacies, travel agencies, real estate and more. <b>A hook in the first second, a clear offer, and a reason to tap.</b></p>
+        <div class="btns">
+          <a class="btn solid" href="#videos">See my videos ↓</a>
+          <a class="btn" href="#contact">Let's work together</a>
+        </div>
+        <p class="hint">Scroll down for more details<small>8 real ads below, all made for phone screens.</small></p>
+      </div>
+      <div class="photo">
+        <div class="frame"><img src="img/mark-standing.jpg" alt="Mark Louie Dumasig standing by his desk in an office, smiling" width="1200" height="1600"></div>
+        <div class="tag"><b>Ads that stop the scroll</b>and sell.</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+  <section class="band vids" id="videos" aria-labelledby="vh">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="vh">Videos</h2>
+        <p><b>Car dealerships | Health | Finance | Travel | Real estate | Education</b>Ads I edited for real businesses. They play on mute here; tap any phone to watch it with sound.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="ch">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap cgrid">
+      <div>
+        <h2 id="ch">Contact details:</h2>
+        <div class="icons" id="icons"></div>
+        <div id="mail"></div>
+      </div>
+      <div class="pitch">
+        <p class="big">Ready for an ad people <span>actually stop for?</span></p>
+        <p>Message me on LinkedIn or send me an email. Tell me what you're selling, and we'll make your next ad together.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Mark Louie Dumasig</span>
+  <span>Video editor for ads</span>
+</footer>
+
+<dialog id="vBox" aria-label="Video player">
+  <button class="x" type="button" id="vClose" aria-label="Close video">×</button>
+  <div id="vIn"></div>
+</dialog>
+
+<script>
+{
+  const LINKEDIN = 'https://www.linkedin.com/in/mark-louie-dumasig-8006482b2/';
+  const EMAIL = 'dumasigmark@gmail.com';
+  const VIDEOS = [
+    ['Car dealership', 'SUV walkaround ad', 'video/car-suv.mp4'],
+    ['Car dealership', 'Family SUV ad', 'video/car-family-suv.mp4'],
+    ['Debt relief', 'Lead-gen ad', 'video/debt-relief.mp4'],
+    ['Weight loss', 'Pharmacy ad', 'video/weight-loss.mp4'],
+    ['Mobility scooters', 'Product ad', 'video/mobility-scooter.mp4'],
+    ['Travel', 'Safari tours ad', 'video/safari-tours.mp4'],
+    ['Real estate', 'Property investment ad', 'video/ad-7.mp4'],
+    ['Education', 'Study abroad ad', 'video/ad-8.mp4']
+  ];
+  const STRIP = ['Hooks', 'Captions', 'Sound design', 'Motion', 'UGC edits', 'Product ads', 'Lead-gen ads', 'Walkarounds'];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+  const LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg>';
+  const GMAIL = '<svg viewBox="6 8 36 32" aria-hidden="true"><path fill="#4caf50" d="M42 16.2l-4.2 2.3-4.2 4V37h5.9c1.4 0 2.5-1.1 2.5-2.5V16.2z"/><path fill="#1e88e5" d="M6 16.2l3 1.4 5.4 4.9V37H8.5C7.1 37 6 35.9 6 34.5V16.2z"/><path fill="#e53935" d="M33.6 12 24 19.2 14.4 12l-.9 5 .9 5.5L24 29.7l9.6-7.2.9-5.5z"/><path fill="#c62828" d="M6 13.5v2.7l8.4 6.3V12l-2.6-2a3.6 3.6 0 0 0-5.8 3.5z"/><path fill="#fbc02d" d="M42 13.5v2.7l-8.4 6.3V12l2.6-2a3.6 3.6 0 0 1 5.8 3.5z"/></svg>';
+
+  const items = STRIP.map(s => `<span>${esc(s)}</span>`).join('');
+  $('strip').innerHTML = items + items;
+
+  $('grid').innerHTML = VIDEOS.map(([type, title, src], i) => `
+    <figure class="clip">
+      <button class="phone" type="button" data-i="${i}" aria-label="Play ${esc(title)} with sound">
+        <video src="${esc(src)}#t=0.1" muted loop playsinline preload="metadata"></video>
+        <span class="play">${PLAY}<span>Tap for sound</span></span>
+      </button>
+      <figcaption><small>${esc(type)}</small><span>${esc(title)}</span></figcaption>
+    </figure>`).join('');
+
+  $('icons').innerHTML = `<a href="${esc(LINKEDIN)}" target="_blank" rel="noopener" aria-label="Mark on LinkedIn">${LI}</a>`;
+  $('mail').innerHTML = `<a class="mail" href="mailto:${esc(EMAIL)}"><span>${esc(EMAIL)}</span>${GMAIL}</a>`;
+
+  const box = $('vBox'), vIn = $('vIn');
+  const grid = [...document.querySelectorAll('#grid video')];
+  const autoplay = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !box.open) { const p = v.play(); if (p) p.catch(() => {}); }
+    else v.pause();
+  }), { threshold: .5 });
+  grid.forEach(v => autoplay.observe(v));
+
+  const open = i => {
+    const [type, title, src] = VIDEOS[i];
+    grid.forEach(v => v.pause());
+    vIn.innerHTML = `<video src="${esc(src)}" controls autoplay playsinline></video><p>${esc(type)} | ${esc(title)}</p>`;
+    if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+  };
+  const close = () => { vIn.innerHTML = ''; if (box.close) box.close(); else box.removeAttribute('open'); };
+  $('grid').addEventListener('click', e => { const b = e.target.closest('.phone'); if (b) open(+b.dataset.i); });
+  $('vClose').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  box.addEventListener('close', () => { vIn.innerHTML = ''; grid.forEach(v => { autoplay.unobserve(v); autoplay.observe(v); }); });
+}
+</script>
+</body>
+</html>
